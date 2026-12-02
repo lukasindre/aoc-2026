@@ -19,7 +19,8 @@ def find_next_waypoint_distance(pattern, current_waypoint, next_waypoint)
   current_index = pattern.find_index(current_waypoint)
   road = pattern.slice((current_index + 1)..)
   next_waypoint_index = road.find_index(next_waypoint)
-  [next_waypoint_index, next_waypoint]
+  # tricky + 1 here, took me 25 minutes of puts statements.
+  [next_waypoint_index + 1, next_waypoint]
 end
 
 input = File.read("input.txt").strip
