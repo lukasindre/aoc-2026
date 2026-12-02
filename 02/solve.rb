@@ -35,4 +35,24 @@ end
 
 puts total_distance
 
+
+def puzzle_two_program_normalization
+  # This should sort all characters by most occuring to least occurring.
+  # Since we start with `r`, the resulting program should group all of the
+  # `r`s at the beginning.
+  input = File.read("input.txt").strip
+  sorted = input.split("").tally.sort { |k, v|  -v }.to_h
+  sorted = sorted.slice("r").merge(sorted)
+  result_string = ""
+
+  # this gets the grouping right.  However, now i need to figure out how to
+  # determine the hop from r to X that is the biggest, and from X to Y.
+  # For example, o -> y isn't as large as o -> v.
+  sorted.each do |k, v|
+    result_string << (k * v)
+  end
+end
+
+
+
 # first test case passes, the other 2 miss by a being short 6 points...
