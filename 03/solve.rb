@@ -43,3 +43,9 @@ grid.each_with_index do |thing, index|
   end
 end
 puts total_trees
+
+# part 2 can be solved with some vector math.  The solution would be something
+# like getting all of the `comtination(2)` of every single tree in the grid.  
+# Then, you could get the vector of those two points, and construct a square
+# in the grid by rotating the vector at those points.  Then, you have all 4 
+# corners of the square you can check against `#`.
