@@ -41,18 +41,38 @@ def puzzle_two_program_normalization
   # Since we start with `r`, the resulting program should group all of the
   # `r`s at the beginning.
   input = File.read("input.txt").strip
-  sorted = input.split("").tally.sort { |k, v|  -v }.to_h
+  sorted = input.split("").tally.sort_by { |k, v|  -v }.to_h
   sorted = sorted.slice("r").merge(sorted)
   result_string = ""
 
   # this gets the grouping right.  However, now i need to figure out how to
   # determine the hop from r to X that is the biggest, and from X to Y.
-  # For example, o -> y isn't as large as o -> v.
-  sorted.each do |k, v|
+  # For example, o -> y isn't as large as o -> v.  if we start at `r`, though, 
+  # then we'd only have to ever search for the next highest max index based on
+  # the roygbv order.  So, i think we just need to sort the resulting list as 
+  # `rvbgyo`.  This is going to be ugly, but will work, damnit. just take the
+  # occurence sorted string hash, and rearrange the values of the keys in the
+  # order i've declared to be correct.
+  {
+    "r" => sorted.fetch("r", 0),
+    "v" => sorted.fetch("v", 0),
+    "b" => sorted.fetch("b", 0),
+    "g" => sorted.fetch("g", 0),
+    "y" => sorted.fetch("y", 0),
+    "o" => sorted.fetch("o", 0)
+  }.each do |k, v|
     result_string << (k * v)
   end
+  total_distance = 0
+  starting_point = "r"
+
+  result_string.each_char do |char|
+    distance, starting_point = find_next_waypoint_distance(PATTERN, starting_point, char)
+    total_distance += distance
+  end
+
+  puts total_distance
 end
 
+puzzle_two_program_normalization
 
-
-# first test case passes, the other 2 miss by a being short 6 points...
