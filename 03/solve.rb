@@ -1,3 +1,6 @@
+require 'set'
+
+
 def generate_grid
   input = File.readlines("input.txt").map { |l| l.strip }
   input.map { |l| l.split("") }
@@ -45,7 +48,50 @@ end
 puts total_trees
 
 # part 2 can be solved with some vector math.  The solution would be something
-# like getting all of the `comtination(2)` of every single tree in the grid.  
+# like getting all of the `combination(2)` of every single tree in the grid.  
 # Then, you could get the vector of those two points, and construct a square
 # in the grid by rotating the vector at those points.  Then, you have all 4 
 # corners of the square you can check against `#`.
+
+def get_all_tree_index_combinations
+  indices = []
+  grid = generate_grid
+  grid.each_with_index do |row, row_index|
+    tree_indices = row.each_index.select { |i| row[i] == "#" }.to_a
+    tree_indices.each do |i|
+      indices << [i, row_index]
+    end
+  end
+  indices.combination(2).to_a
+end
+
+def get_square_points(p1, p2)
+  dx, dy = [p2[0] - p1[0], p2[1] - p1[1]]
+  # counter clockwise (-dy, dx)
+  p3 = [p2[0] - dy, p2[1] + dx]
+  p4 = [p1[0] - dy, p1[1] + dx]
+  [p1, p2, p3, p4]
+end
+
+puzzle_two_squares = 0
+grid = generate_grid
+
+get_all_tree_index_combinations.each do |t1, t2|
+  # need to call get_square_points on everything, sort each one, and `set`
+  # them.  I am double counting here: 
+  
+  # Points: [1, 0], [4, 1], [3, 4], [0, 3]
+  # Points: [4, 1], [3, 4], [0, 3], [1, 0]
+  
+  p1, p2, p3, p4 = get_square_points(t1, t2)
+  begin
+    if grid[p3[1]][p3[0]] == "#" && grid[p4[1]][p4[0]] == "#"
+      puts "Points: #{p1}, #{p2}, #{p3}, #{p4}"
+      puzzle_two_squares += 1
+    end
+  rescue StandardError => exception
+    puts "index error"
+  end
+end
+puts puzzle_two_squares
+
