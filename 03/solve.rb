@@ -76,22 +76,32 @@ end
 puzzle_two_squares = 0
 grid = generate_grid
 
-get_all_tree_index_combinations.each do |t1, t2|
-  # need to call get_square_points on everything, sort each one, and `set`
-  # them.  I am double counting here: 
-  
-  # Points: [1, 0], [4, 1], [3, 4], [0, 3]
-  # Points: [4, 1], [3, 4], [0, 3], [1, 0]
-  
-  p1, p2, p3, p4 = get_square_points(t1, t2)
-  begin
-    if grid[p3[1]][p3[0]] == "#" && grid[p4[1]][p4[0]] == "#"
-      puts "Points: #{p1}, #{p2}, #{p3}, #{p4}"
-      puzzle_two_squares += 1
-    end
-  rescue StandardError => exception
-    puts "index error"
+def get_all_potential_squares(index_combos)
+  potential_squares = []
+  index_combos.each do |t1, t2|
+    potential_squares << get_square_points(t1, t2).sort
   end
+  Set.new(potential_squares).to_a
 end
-puts puzzle_two_squares
+
+def solve_two
+  grid = generate_grid
+  squares = 0
+  index_combos = get_all_tree_index_combinations
+  potential_squares = get_all_potential_squares(index_combos)
+  potential_squares.each do |p1, p2, p3, p4|
+    puts "#{p1}, #{p2}, #{p3}, #{p4}"
+  end
+  #   begin
+  #     if grid[p3[1]][p3[0]] == "#" && grid[p4[1]][p4[0]] == "#"
+  #       puts "Points: #{p1}, #{p2}, #{p3}, #{p4}"
+  #       squares += 1
+  #     end
+  #   rescue StandardError => exception
+  #     puts "index error"
+  #   end
+  # end
+  # squares
+end
+solve_two
 
